@@ -15,4 +15,23 @@ export class InMemoryUserRepository implements IUserRepository {
     console.log(`[INFRA] Retrieved all users from memory`);
     return this.users;
   }
+
+  async update(
+    id: string,
+    updates: { name?: string; email?: string }
+  ): Promise<User | null> {
+    const userIndex = this.users.findIndex((user) => user.id === id);
+    if (userIndex === -1) {
+      return null;
+    }
+    const existingUser = this.users[userIndex]!;
+    const updatedUser: User = {
+      id: existingUser.id,
+      name: updates.name !== undefined ? updates.name : existingUser.name,
+      email: updates.email !== undefined ? updates.email : existingUser.email,
+    };
+    this.users[userIndex] = updatedUser;
+    console.log(`[INFRA] User updated in memory: ${updatedUser.email}`);
+    return updatedUser;
+  }
 }

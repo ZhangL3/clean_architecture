@@ -1,5 +1,5 @@
 // 依赖外部 Express 框架
-import express from 'express';
+const express = require('express');
 import { UserController } from '../../adapters/controllers/UserController';
 
 export class Server {
@@ -14,6 +14,9 @@ export class Server {
     );
     this.app.get('/users', (req, res) =>
       this.userController.handleGetUsers(req, res)
+    );
+    this.app.put('/users/:id', (req, res) =>
+      this.userController.handleUpdateUser(req, res)
     );
   }
 

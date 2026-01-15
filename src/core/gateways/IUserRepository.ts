@@ -4,5 +4,9 @@ import type { User } from '../entities/User';
 export interface IUserRepository {
   save(user: User): Promise<User>;
   getAll(): Promise<User[]>;
+  update(
+    id: string,
+    updates: { name?: string; email?: string }
+  ): Promise<User | null>;
   // findById(id: string): Promise<User | null>;
 }
