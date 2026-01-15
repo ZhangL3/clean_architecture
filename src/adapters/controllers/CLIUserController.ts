@@ -1,9 +1,12 @@
 import { CreateUser } from '../../core/usecases/CreateUser';
 import { GetUsers } from '../../core/usecases/GetUsers';
 import { UpdateUser } from '../../core/usecases/UpdateUser';
+import { CLIUserPresenter } from '../presenters/CLIUserPresenter';
 
 // CLI 控制器 - 演示适配器层的可替换性
 export class CLIUserController {
+  private presenter = new CLIUserPresenter();
+
   constructor(
     private createUserUseCase: CreateUser,
     private getUsersUseCase: GetUsers,
